@@ -4,7 +4,7 @@
 
 # WUIViewProgress
 
-Version: `0.1`
+Version: `0.2`
 
 Modal progress view with label, `<progress>` bar (determinate or indeterminate), text and cancel button.
 
@@ -12,17 +12,17 @@ Modal progress view with label, `<progress>` bar (determinate or indeterminate),
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/views/progress/wuiview-progress-0.1.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.1.js) |
-| CSS  | [src/wui-js/views/progress/wuiview-progress-0.1.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.1.css) |
-| CSS  | [src/wui-js/views/progress/wuiview-progress-0.1.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.1.root.css) |
+| JS   | [src/wui-js/views/progress/wuiview-progress-0.2.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.2.js) |
+| CSS  | [src/wui-js/views/progress/wuiview-progress-0.2.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.2.css) |
+| CSS  | [src/wui-js/views/progress/wuiview-progress-0.2.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.2.root.css) |
 
 ## Dependencies
 
 | Class       | Version | Description |
 | ----------- |:-------:| ----------- |
-| `WUIModal`  | `0.14`  | Modal in `message` mode that holds the view. Required. |
-| `WUIButton` | `0.17`  | Cancel button. Required. |
-| `WUIForm`   | `0.16`  | Styles of the form that holds the progress bar (CSS only; the view does not instantiate `WUIForm`). Required. |
+| `WUIModal`  | `0.15`  | Modal in `message` mode that holds the view. Required. |
+| `WUIButton` | `0.18`  | Cancel button. Required. |
+| `WUIForm`   | `0.17`  | Styles of the form that holds the progress bar (CSS only; the view does not instantiate `WUIForm`). Required. |
 
 ## Constructor
 
@@ -42,7 +42,7 @@ The constructor creates the modal (`div.wui-modal.message`) at the end of `<body
 | modalOverlay          | `boolean`        | `true`                | (get/set)<br><br>Shows the modal overlay background. |
 | modalPriority         | `boolean`        | `true`                | (get/set)<br><br>Modal priority over other open modals. |
 | modalSelector         | `string`         | `"#{modalId}"`        | (get)<br><br>CSS selector of the modal. |
-| formFieldStyle        | `string`         | `"fill"`              | (get/set)<br><br>Form field style: `fill`, `roundfill`, `border`, `roundborder` or `line` (equivalent to `WUIForm`'s `fieldStyle`). |
+| formFieldStyle        | `string`         | `"box"`               | (get/set)<br><br>Form field style: `box` or `line` (equivalent to `WUIForm`'s `fieldStyle`). |
 | labelText             | `string`         | `""`                  | (get/set)<br><br>Label text above the progress bar. |
 | labelTextData         | `object`         | `{}`                  | (get/set)<br><br>`data-*` attributes of the label (for example, `{ key: "progress.label" }` for `WUILanguage`). |
 | cancelButtonHidden    | `boolean`        | `false`               | (get/set)<br><br>Hides the cancel button. |
@@ -76,9 +76,9 @@ The class defines no CSS variables of its own. Its appearance depends on the `WU
 HTML header:
 
 ```html
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.1.root.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.1.css">
-<script type="text/javascript" src="./libraries/wui-js/views/progress/wuiview-progress-0.1.js"></script>
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.2.root.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.2.css">
+<script type="text/javascript" src="./libraries/wui-js/views/progress/wuiview-progress-0.2.js"></script>
 ```
 
 HTML code:

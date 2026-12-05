@@ -20,8 +20,8 @@ Vista de mensajes modales (información, confirmación, advertencia, error, etc.
 
 | Clase       | Versión | Descripción |
 | ----------- |:-------:| ----------- |
-| `WUIModal`  | `0.14`  | Modal en modo `message` que contiene la vista. Requerida. |
-| `WUIButton` | `0.17`  | Botones de cancelar y aceptar. Requerida. |
+| `WUIModal`  | `0.15`  | Modal en modo `message` que contiene la vista. Requerida. |
+| `WUIButton` | `0.18`  | Botones de cancelar y aceptar. Requerida. |
 | `WUIIcon`   | `0.14`  | Íconos del mensaje y del botón aceptar. Requerida. |
 | `WUIFade`   | `0.7`   | Animación del ícono de carga del botón aceptar (`acceptButtonLockOnAccept`). Requerida. |
 

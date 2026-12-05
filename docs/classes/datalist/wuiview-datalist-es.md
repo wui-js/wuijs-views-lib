@@ -4,7 +4,7 @@
 
 # WUIViewDatalist
 
-Versión: `0.1`
+Versión: `0.2`
 
 Vista de listado de datos con paginación, búsqueda, filtros en modal, selección y botones de agregar y eliminar, presentada como lista (`WUIList`), tabla (`WUITable`) o ambas según el ancho de pantalla.
 
@@ -12,25 +12,26 @@ Vista de listado de datos con paginación, búsqueda, filtros en modal, selecci�
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/views/datalist/wuiview-datalist-0.1.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.1.js) |
-| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.1.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.1.css) |
-| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.1.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.1.root.css) |
+| JS   | [src/wui-js/views/datalist/wuiview-datalist-0.2.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.2.js) |
+| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.2.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.2.css) |
+| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.2.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.2.root.css) |
 
 ## Dependencias
 
 | Clase             | Versión | Descripción |
 | ----------------- |:-------:| ----------- |
-| `WUIForm`         | `0.16`  | Formulario principal (cabecera y cuerpo) y formulario de filtros. Requerida. |
-| `WUIButton`       | `0.17`  | Botones de paginación, filtro, agregar, eliminar, aplicar y limpiar. Requerida. |
+| `WUIForm`         | `0.17`  | Formulario principal (cabecera y cuerpo) y formulario de filtros. Requerida. |
+| `WUIButton`       | `0.18`  | Botones agregar (mensaje de lista vacía), aplicar y limpiar. Requerida. |
+| `WUIButtonbar`    | `0.1`   | Botoneras de paginación (anterior y siguiente) y de opciones (filtrar, agregar y eliminar). Requerida. |
 | `WUISelectpicker` | `0.16`  | Menú de opciones de la cabecera y filtros de tipo `wui-selectpicker`. Requerida. |
-| `WUIIcon`         | `0.14`  | Íconos de la cabecera. Requerida. |
-| `WUIList`         | `0.13`  | Presentación en lista (`type` `list` o `dual`). |
-| `WUITable`        | `0.14`  | Presentación en tabla (`type` `table` o `dual`). |
-| `WUIModal`        | `0.14`  | Modal de filtros (`filterable`). |
-| `WUIDatepicker`   | `0.15`  | Filtros de tipo `wui-datepicker`. |
+| `WUIIcon`         | `0.16`  | Íconos de la cabecera. Requerida. |
+| `WUIList`         | `0.14`  | Presentación en lista (`type` `list` o `dual`). |
+| `WUITable`        | `0.15`  | Presentación en tabla (`type` `table` o `dual`). |
+| `WUIModal`        | `0.15`  | Modal de filtros (`filterable`). |
+| `WUIDatepicker`   | `0.16`  | Filtros de tipo `wui-datepicker`. |
 | `WUITimepicker`   | `0.14`  | Filtros de tipo `wui-timepicker`. |
-| `WUIColorpicker`  | `0.15`  | Filtros de tipo `wui-colorpicker`. |
-| `WUISwitch`       | `0.10`  | Filtros de tipo `wui-switch`. |
+| `WUIColorpicker`  | `0.16`  | Filtros de tipo `wui-colorpicker`. |
+| `WUISwitch`       | `0.11`  | Filtros de tipo `wui-switch`. |
 
 ## Constructor
 
@@ -64,13 +65,15 @@ El constructor crea la estructura HTML de la vista dentro del elemento `selector
 | modalSlidePosition       | `string`             | `"right"`              | (get/set)<br><br>Lado del modal en modo `slidepage`: `left` o `right`. |
 | modalFixedMinwidth       | `number`             | `Infinity`             | (get/set)<br><br>Ancho mínimo (desde `768`) a partir del cual el modal de filtros queda abierto y fijo junto a la vista. `Infinity` lo desactiva. |
 | modalOverlay             | `boolean`            | `false`                | (get/set)<br><br>Muestra el fondo de superposición del modal de filtros. No aplica cuando `modalFixedMinwidth` está definido. |
-| modalPriority            | `boolean`            | `true`                 | (get/set)<br><br>Prioridad del modal de filtros sobre otros modales abiertos. |
+| modalPriority            | `boolean`            | `false`                | (get/set)<br><br>Prioridad del modal de filtros sobre otros modales abiertos (`priority` de `WUIModal`). Con `false`, el modal se apila sobre el último modal abierto. |
 | modalTitle               | `string`             | `""`                   | (get/set)<br><br>Título del modal de filtros. |
 | modalTitleData           | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` del título del modal (por ejemplo, `{ key: "filters.title" }` para `WUILanguage`). |
 | modalSelector            | `string`             | `"#{modalId}"`         | (get)<br><br>Selector CSS del modal de filtros. |
-| formFieldMode            | `string`             | `"stack"`              | (get/set)<br><br>Modo de campos de los formularios: `stack`, `inline` o `auto` (equivalente a `fieldMode` de `WUIForm`). |
-| formFieldStyle           | `string`             | `"fill"`               | (get/set)<br><br>Estilo de campos de los formularios: `fill`, `roundfill`, `border`, `roundborder` o `line` (equivalente a `fieldStyle` de `WUIForm`). |
-| formHeaderJoinButton     | `boolean`            | `false`                | (get/set)<br><br>Une los botones de la cabecera. Con `true`, la vista pasa `join: true` a los `WUIButton` de la cabecera (anterior, siguiente, filtrar, agregar y eliminar), que se unen por grupo (`fieldset`); sin elementos, el botón agregar queda sin unir. Con `false`, todos reciben `join: false`. |
+| formFieldLayout          | `string`             | `"stack"`              | (get/set)<br><br>Disposición de los campos de los formularios: `stack`, `inline` o `auto` (equivalente a `fieldLayout` de `WUIForm`). |
+| formFieldStyle           | `string`             | `"box"`                | (get/set)<br><br>Estilo de campos de los formularios: `box` o `line` (equivalente a `fieldStyle` de `WUIForm`). |
+| buttonbarFlat            | `boolean`            | `true`                 | (get/set)<br><br>Elimina la sombra de las botoneras de la cabecera. Con `true`, la vista pasa `flat: true` a las `WUIButtonbar` de paginación y de opciones. |
+| buttonbarJoin            | `boolean`            | `false`                | (get/set)<br><br>Une los botones de la cabecera. Con `true`, la vista pasa `join: true` a las `WUIButtonbar` de paginación y de opciones (filtrar, agregar y eliminar). Con `false`, ambas reciben `join: false`. |
+| listClass                | `string`             | `""`                   | (get/set)<br><br>Clases CSS adicionales de `WUIList`, separadas por espacios (por ejemplo `"smalliconlist"`). Se agregan al elemento de la lista al iniciar. |
 | listColumns              | `array`              | `[]`                   | (get/set)<br><br>Columnas de `WUIList` (propiedad `columns`). |
 | listRowFormat            | `function\|null`     | `null`                 | (get/set)<br><br>Función que convierte cada elemento en una fila de `WUIList` (`item => ({ id, data, ... })`). |
 | listButtons              | `array`              | `[]`                   | (get/set)<br><br>Botones de fila de `WUIList` (propiedad `buttons`). Con `removable`, se agrega un botón de eliminar. |
@@ -98,11 +101,10 @@ El constructor crea la estructura HTML de la vista dentro del elemento `selector
 | clearButtonTextData      | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` del texto del botón limpiar. |
 | addable                  | `boolean`            | `false`                | (get/set)<br><br>Muestra el botón agregar. En pantallas bajo 768px de ancho, si el menú tiene opciones propias, el botón se mueve al menú. |
 | addButtonIconClass       | `string`             | `""`                   | (get/set)<br><br>Clase CSS del ícono del botón agregar. Si está vacía, se usa `wui-icon plus-line`. |
-| addButtonText            | `string`             | `""`                   | (get/set)<br><br>Texto del botón agregar. |
-| addButtonTextData        | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` del texto del botón agregar. |
+| addButtonText            | `string`             | `""`                   | (get/set)<br><br>Texto del botón agregar del mensaje de lista vacía (el botón agregar de la cabecera sólo lleva ícono). |
+| addButtonTextData        | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` del texto del botón agregar del mensaje de lista vacía. |
 | removable                | `boolean`            | `false`                | (get/set)<br><br>Muestra el botón eliminar (oculto bajo 768px de ancho) y agrega un botón de eliminar a las filas de la lista, con el color `--wui-list-button-bgcolor-danger`. |
 | removeButtonIconClass    | `string`             | `""`                   | (get/set)<br><br>Clase CSS del ícono del botón eliminar. Si está vacía, se usa `wui-icon trash-line` (`trash-fill` en las filas de la lista). |
-| removeButtonOutlined     | `boolean`            | `true`                 | (get/set)<br><br>Muestra el botón eliminar de la cabecera con estilo de contorno (`outlined` de `WUIButton`). |
 | menuSelectPageText       | `string`             | `""`                   | (get/set)<br><br>Texto de la opción de menú "seleccionar página". |
 | menuSelectPageTextData   | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` de la opción "seleccionar página". |
 | menuSelectAllText        | `string`             | `""`                   | (get/set)<br><br>Texto de la opción de menú "seleccionar todo". |
@@ -111,8 +113,8 @@ El constructor crea la estructura HTML de la vista dentro del elemento `selector
 | menuUnselectPageTextData | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` de la opción "deseleccionar página". |
 | menuUnselectAllText      | `string`             | `""`                   | (get/set)<br><br>Texto de la opción de menú "deseleccionar todo". |
 | menuUnselectAllTextData  | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` de la opción "deseleccionar todo". |
-| message                  | `string`             | `""`                   | (get/set)<br><br>Sin uso en la versión `0.1`. Usa `messageText`. |
-| messageText              | `string`             | `""`                   | (get/set)<br><br>Texto que se muestra cuando no hay elementos. |
+| message                  | `string`             | `""`                   | (get/set)<br><br>Sin uso en la versión `0.2`. Usa `messageText`. |
+| messageText              | `string`             | `""`                   | (get/set)<br><br>Texto que se muestra cuando no hay elementos, sobre el botón agregar (si `addable` es `true`). |
 | messageData              | `object`             | `{}`                   | (get/set)<br><br>Atributos `data-*` del texto sin elementos (por ejemplo, `{ key: "messages.empty" }` para `WUILanguage`). |
 | onPrint                  | `function\|null`     | `null`                 | (get/set)<br><br>Función que se ejecuta después de mostrar una página. Recibe `(page, pages, total)`. |
 | onFilter                 | `function\|null`     | `null`                 | (get/set)<br><br>Función que se ejecuta al abrir o cerrar el modal de filtros. Recibe `(opened)`. |
@@ -138,13 +140,22 @@ El constructor crea la estructura HTML de la vista dentro del elemento `selector
 | goPage                  | `void`          | `goPage(page)`<br><br>Parámetros:<br>**• page:** `number`, página desde `0`.<br><br>Muestra la página indicada. |
 | firstPage               | `void`          | `firstPage()`<br><br>Muestra la primera página. |
 | lastPage                | `void`          | `lastPage()`<br><br>Muestra la última página. |
-| prevPage                | `void`          | `prevPage()`<br><br>Muestra la página anterior. |
-| nextPage                | `void`          | `nextPage()`<br><br>Muestra la página siguiente. |
+| prevPage                | `void`          | `prevPage()`<br><br>Muestra la página anterior. En la cabecera, el botón anterior la muestra con un clic y la primera página con doble clic. |
+| nextPage                | `void`          | `nextPage()`<br><br>Muestra la página siguiente. En la cabecera, el botón siguiente la muestra con un clic y la última página con doble clic. |
 | hasPrevPage             | `boolean`       | `hasPrevPage()`<br><br>Retorna si existe una página anterior. |
 | hasNextPage             | `boolean`       | `hasNextPage()`<br><br>Retorna si existe una página siguiente. |
 | closeModal              | `void`          | `closeModal()`<br><br>Cierra el modal de filtros. |
 | resize                  | `void`          | `resize(side, width)`<br><br>Parámetros:<br>**• side:** `string`, `left` o `right`; debe coincidir con `modalSlidePosition`.<br>**• width:** `number`, ancho en píxeles.<br><br>Cambia el ancho del modal de filtros en modo `slidepage`. |
 | reset                   | `void`          | `reset()`<br><br>Limpia la búsqueda, la selección y la página, y vuelve a cargar los datos. |
+
+## Compatibilidad v0.1
+
+Los nombres de la versión `0.1` se mantienen como alias que delegan en los nombres actuales, incluso en el constructor.
+Están obsoletos y pueden eliminarse en una versión futura.
+
+| Nombre `0.1`  | Nombre actual    |
+| ------------- | ---------------- |
+| formFieldMode | formFieldLayout  |
 
 ## Variables CSS
 
@@ -152,6 +163,7 @@ El constructor crea la estructura HTML de la vista dentro del elemento `selector
 | ------------------------------------------------ | ----------- |
 | `--wuiview-datalist-header-button-width`         | Ancho de los botones de la cabecera. |
 | `--wuiview-datalist-header-button-height`        | Alto de los botones de la cabecera. Con `WUIPluginBodyTheme` toma el valor de `--wui-form-input-height`, para igualar el alto del campo de búsqueda. |
+| `--wuiview-datalist-header-remove-textcolor`     | Color del ícono del botón eliminar de la cabecera. Por defecto, el color de peligro de `WUIButton` (`--wui-button-danger-bgcolor-out`); deshabilitado, prevalece el color de `WUIButtonbar`. |
 | `--wuiview-datalist-mobile-header-button-width`  | Ancho de los botones de la cabecera en móvil (ancho de pantalla menor a 768px). |
 | `--wuiview-datalist-mobile-header-button-height` | Alto de los botones de la cabecera en móvil (ancho de pantalla menor a 768px); también es el alto del campo de búsqueda. |
 
@@ -159,21 +171,22 @@ El constructor crea la estructura HTML de la vista dentro del elemento `selector
 :root {
 	--wuiview-datalist-header-button-width: 40px;
 	--wuiview-datalist-header-button-height: 32px;
+	--wuiview-datalist-header-remove-textcolor: var(--wui-button-danger-bgcolor-out);
 	--wuiview-datalist-mobile-header-button-width: 34px;
 	--wuiview-datalist-mobile-header-button-height: 34px;
 }
 ```
 
-El resto de su apariencia depende de las variables de `WUIForm`, `WUIButton`, `WUIModal`, `WUIList` y `WUITable`. Con `WUIPluginBodyTheme`, el plugin asigna estas variables, por lo que no es necesario cargar `wuiview-datalist-0.1.root.css`. En móvil, el campo de búsqueda de la cabecera toma el alto de los botones de la cabecera (`--wuiview-datalist-mobile-header-button-height`), sin afectar a los demás campos de formulario. El campo de búsqueda tiene la clase `stack`, por lo que conserva su forma con cualquier `formFieldMode` (no toma la columna de etiqueta de los campos en fila). Sin elementos, el botón agregar deja de estar unido (`join` en `false`) y se muestra centrado, fuera del grupo de la cabecera.
+El resto de su apariencia depende de las variables de `WUIForm`, `WUIButton`, `WUIButtonbar`, `WUIModal`, `WUIList` y `WUITable`. Con `WUIPluginBodyTheme`, el plugin asigna estas variables, por lo que no es necesario cargar `wuiview-datalist-0.2.root.css`. En móvil, el campo de búsqueda de la cabecera toma el alto de los botones de la cabecera (`--wuiview-datalist-mobile-header-button-height`), sin afectar a los demás campos de formulario. El campo de búsqueda tiene la clase `stack`, por lo que conserva su forma con cualquier `formFieldLayout` (no toma la columna de etiqueta de los campos en fila). Sin elementos, el botón agregar deja de estar unido (`join` en `false`) y se muestra centrado, fuera del grupo de la cabecera.
 
 ## Implementación
 
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.1.root.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.1.css">
-<script type="text/javascript" src="./libraries/wui-js/views/datalist/wuiview-datalist-0.1.js"></script>
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.2.root.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.2.css">
+<script type="text/javascript" src="./libraries/wui-js/views/datalist/wuiview-datalist-0.2.js"></script>
 ```
 
 Código HTML:

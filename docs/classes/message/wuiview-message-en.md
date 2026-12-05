@@ -20,8 +20,8 @@ Modal message view (information, confirmation, warning, error, etc.) with icon, 
 
 | Class       | Version | Description |
 | ----------- |:-------:| ----------- |
-| `WUIModal`  | `0.14`  | Modal in `message` mode that holds the view. Required. |
-| `WUIButton` | `0.17`  | Cancel and accept buttons. Required. |
+| `WUIModal`  | `0.15`  | Modal in `message` mode that holds the view. Required. |
+| `WUIButton` | `0.18`  | Cancel and accept buttons. Required. |
 | `WUIIcon`   | `0.14`  | Message and accept button icons. Required. |
 | `WUIFade`   | `0.7`   | Accept button loading icon animation (`acceptButtonLockOnAccept`). Required. |
 

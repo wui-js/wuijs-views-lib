@@ -7,9 +7,9 @@
 |                       | |
 | --------------------- | --- |
 | **Nombre librería**   | `wuijs-views-lib` |
-| **Versión librería**  | `0.1.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/CHANGELOG-es.md)) |
+| **Versión librería**  | `0.2.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/CHANGELOG-es.md)) |
 | **Paquete npm**       | `@wui-js/views` |
-| **Versión documento** | `0.1.0.20261107.0` |
+| **Versión documento** | `0.2.0.20261121.0` |
 | **Licencia**          | `Licencia Apache 2.0` |
 | **Autor**             | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repositorio**       | [https://github.com/wui-js/wuijs-views-lib](https://github.com/wui-js/wuijs-views-lib) |
@@ -64,8 +64,8 @@ WUI/JS Views Lib es parte del proyecto WUI/JS, que consta actualmente de 8 repos
 | Nombre Clase                                                                                                        | Versión | Descripción |
 | ------------------------------------------------------------------------------------------------------------------- |:-------:| ----------- |
 | [WUIViewMessage](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/classes/message/wuiview-message-es.md)    | `0.1`   | Vista de mensajes modales con ícono, texto y botones de cancelar y aceptar. |
-| [WUIViewProgress](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/classes/progress/wuiview-progress-es.md) | `0.1`   | Vista modal de progreso con etiqueta, barra, texto y botón cancelar. |
-| [WUIViewDatalist](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/classes/datalist/wuiview-datalist-es.md) | `0.1`   | Vista de listado de datos con paginación, búsqueda, filtros, selección y botones de agregar y eliminar. |
+| [WUIViewProgress](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/classes/progress/wuiview-progress-es.md) | `0.2`   | Vista modal de progreso con etiqueta, barra, texto y botón cancelar. |
+| [WUIViewDatalist](https://github.com/wui-js/wuijs-views-lib/blob/main/docs/classes/datalist/wuiview-datalist-es.md) | `0.2`   | Vista de listado de datos con paginación, búsqueda, filtros, selección y botones de agregar y eliminar. |
 
 <a name="dirmap"></a>
 
@@ -98,7 +98,7 @@ Para instalar la biblioteca WUI/JS Views, debe ser clonada desde el repositorio 
 Suponiendo que el proyecto donde se implementará tenga un directorio de código fuente `./src` y, dentro de este, un directorio de librerías `./src/libraries`, debe escribir lo siguiente en la terminal:
 
 ```bash
-git clone --branch v0.1.0 https://git@github.com/wui-js/wuijs-views-lib.git
+git clone --branch v0.2.0 https://git@github.com/wui-js/wuijs-views-lib.git
 cp -r ./wuijs-views-lib/src/wui-js/ ../src/libraries/
 ```
 

@@ -4,7 +4,7 @@
 
 # WUIViewProgress
 
-Versión: `0.1`
+Versión: `0.2`
 
 Vista modal de progreso con etiqueta, barra `<progress>` (determinada o indeterminada), texto y botón cancelar.
 
@@ -12,17 +12,17 @@ Vista modal de progreso con etiqueta, barra `<progress>` (determinada o indeterm
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/views/progress/wuiview-progress-0.1.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.1.js) |
-| CSS  | [src/wui-js/views/progress/wuiview-progress-0.1.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.1.css) |
-| CSS  | [src/wui-js/views/progress/wuiview-progress-0.1.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.1.root.css) |
+| JS   | [src/wui-js/views/progress/wuiview-progress-0.2.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.2.js) |
+| CSS  | [src/wui-js/views/progress/wuiview-progress-0.2.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.2.css) |
+| CSS  | [src/wui-js/views/progress/wuiview-progress-0.2.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/progress/wuiview-progress-0.2.root.css) |
 
 ## Dependencias
 
 | Clase       | Versión | Descripción |
 | ----------- |:-------:| ----------- |
-| `WUIModal`  | `0.14`  | Modal en modo `message` que contiene la vista. Requerida. |
-| `WUIButton` | `0.17`  | Botón cancelar. Requerida. |
-| `WUIForm`   | `0.16`  | Estilos del formulario que contiene la barra de progreso (solo CSS; la vista no instancia `WUIForm`). Requerida. |
+| `WUIModal`  | `0.15`  | Modal en modo `message` que contiene la vista. Requerida. |
+| `WUIButton` | `0.18`  | Botón cancelar. Requerida. |
+| `WUIForm`   | `0.17`  | Estilos del formulario que contiene la barra de progreso (solo CSS; la vista no instancia `WUIForm`). Requerida. |
 
 ## Constructor
 
@@ -42,7 +42,7 @@ El constructor crea el modal (`div.wui-modal.message`) al final de `<body>` cuan
 | modalOverlay          | `boolean`        | `true`                | (get/set)<br><br>Muestra el fondo de superposición del modal. |
 | modalPriority         | `boolean`        | `true`                | (get/set)<br><br>Prioridad del modal sobre otros modales abiertos. |
 | modalSelector         | `string`         | `"#{modalId}"`        | (get)<br><br>Selector CSS del modal. |
-| formFieldStyle        | `string`         | `"fill"`              | (get/set)<br><br>Estilo de campos del formulario: `fill`, `roundfill`, `border`, `roundborder` o `line` (equivalente a `fieldStyle` de `WUIForm`). |
+| formFieldStyle        | `string`         | `"box"`               | (get/set)<br><br>Estilo de campos del formulario: `box` o `line` (equivalente a `fieldStyle` de `WUIForm`). |
 | labelText             | `string`         | `""`                  | (get/set)<br><br>Texto de la etiqueta sobre la barra de progreso. |
 | labelTextData         | `object`         | `{}`                  | (get/set)<br><br>Atributos `data-*` de la etiqueta (por ejemplo, `{ key: "progress.label" }` para `WUILanguage`). |
 | cancelButtonHidden    | `boolean`        | `false`               | (get/set)<br><br>Oculta el botón cancelar. |
@@ -76,9 +76,9 @@ La clase no define variables CSS propias. Su apariencia depende de las variables
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.1.root.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.1.css">
-<script type="text/javascript" src="./libraries/wui-js/views/progress/wuiview-progress-0.1.js"></script>
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.2.root.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/progress/wuiview-progress-0.2.css">
+<script type="text/javascript" src="./libraries/wui-js/views/progress/wuiview-progress-0.2.js"></script>
 ```
 
 Código HTML:

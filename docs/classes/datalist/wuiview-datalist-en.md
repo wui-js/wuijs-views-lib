@@ -4,7 +4,7 @@
 
 # WUIViewDatalist
 
-Version: `0.1`
+Version: `0.2`
 
 Data listing view with paging, search, modal filters, selection and add and remove buttons, shown as a list (`WUIList`), a table (`WUITable`) or both depending on screen width.
 
@@ -12,25 +12,26 @@ Data listing view with paging, search, modal filters, selection and add and remo
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/views/datalist/wuiview-datalist-0.1.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.1.js) |
-| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.1.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.1.css) |
-| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.1.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.1.root.css) |
+| JS   | [src/wui-js/views/datalist/wuiview-datalist-0.2.js](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.2.js) |
+| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.2.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.2.css) |
+| CSS  | [src/wui-js/views/datalist/wuiview-datalist-0.2.root.css](https://github.com/wui-js/wuijs-views-lib/blob/main/src/wui-js/views/datalist/wuiview-datalist-0.2.root.css) |
 
 ## Dependencies
 
 | Class             | Version | Description |
 | ----------------- |:-------:| ----------- |
-| `WUIForm`         | `0.16`  | Main form (header and body) and filter form. Required. |
-| `WUIButton`       | `0.17`  | Paging, filter, add, remove, apply and clear buttons. Required. |
+| `WUIForm`         | `0.17`  | Main form (header and body) and filter form. Required. |
+| `WUIButton`       | `0.18`  | Add (empty list message), apply and clear buttons. Required. |
+| `WUIButtonbar`    | `0.1`   | Paging (previous and next) and options (filter, add and remove) button bars. Required. |
 | `WUISelectpicker` | `0.16`  | Header options menu and `wui-selectpicker` filters. Required. |
-| `WUIIcon`         | `0.14`  | Header icons. Required. |
-| `WUIList`         | `0.13`  | List presentation (`type` `list` or `dual`). |
-| `WUITable`        | `0.14`  | Table presentation (`type` `table` or `dual`). |
-| `WUIModal`        | `0.14`  | Filter modal (`filterable`). |
-| `WUIDatepicker`   | `0.15`  | `wui-datepicker` filters. |
+| `WUIIcon`         | `0.16`  | Header icons. Required. |
+| `WUIList`         | `0.14`  | List presentation (`type` `list` or `dual`). |
+| `WUITable`        | `0.15`  | Table presentation (`type` `table` or `dual`). |
+| `WUIModal`        | `0.15`  | Filter modal (`filterable`). |
+| `WUIDatepicker`   | `0.16`  | `wui-datepicker` filters. |
 | `WUITimepicker`   | `0.14`  | `wui-timepicker` filters. |
-| `WUIColorpicker`  | `0.15`  | `wui-colorpicker` filters. |
-| `WUISwitch`       | `0.10`  | `wui-switch` filters. |
+| `WUIColorpicker`  | `0.16`  | `wui-colorpicker` filters. |
+| `WUISwitch`       | `0.11`  | `wui-switch` filters. |
 
 ## Constructor
 
@@ -64,13 +65,15 @@ The constructor creates the view's HTML structure inside the `selector` element 
 | modalSlidePosition       | `string`             | `"right"`              | (get/set)<br><br>Modal side in `slidepage` mode: `left` or `right`. |
 | modalFixedMinwidth       | `number`             | `Infinity`             | (get/set)<br><br>Minimum width (from `768`) at which the filter modal stays open and fixed next to the view. `Infinity` disables it. |
 | modalOverlay             | `boolean`            | `false`                | (get/set)<br><br>Shows the filter modal overlay background. Does not apply when `modalFixedMinwidth` is set. |
-| modalPriority            | `boolean`            | `true`                 | (get/set)<br><br>Filter modal priority over other open modals. |
+| modalPriority            | `boolean`            | `false`                | (get/set)<br><br>Filter modal priority over other open modals (`WUIModal` `priority`). With `false`, the modal stacks above the last open modal. |
 | modalTitle               | `string`             | `""`                   | (get/set)<br><br>Filter modal title. |
 | modalTitleData           | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the modal title (for example, `{ key: "filters.title" }` for `WUILanguage`). |
 | modalSelector            | `string`             | `"#{modalId}"`         | (get)<br><br>CSS selector of the filter modal. |
-| formFieldMode            | `string`             | `"stack"`              | (get/set)<br><br>Form field mode: `stack`, `inline` or `auto` (equivalent to `WUIForm`'s `fieldMode`). |
-| formFieldStyle           | `string`             | `"fill"`               | (get/set)<br><br>Form field style: `fill`, `roundfill`, `border`, `roundborder` or `line` (equivalent to `WUIForm`'s `fieldStyle`). |
-| formHeaderJoinButton     | `boolean`            | `false`                | (get/set)<br><br>Joins the header buttons. With `true`, the view passes `join: true` to the header `WUIButton` objects (previous, next, filter, add and remove), which are joined per group (`fieldset`); with no items, the add button is left unjoined. With `false`, all of them receive `join: false`. |
+| formFieldLayout          | `string`             | `"stack"`              | (get/set)<br><br>Form field layout: `stack`, `inline` or `auto` (equivalent to `WUIForm`'s `fieldLayout`). |
+| formFieldStyle           | `string`             | `"box"`                | (get/set)<br><br>Form field style: `box` or `line` (equivalent to `WUIForm`'s `fieldStyle`). |
+| buttonbarFlat            | `boolean`            | `true`                 | (get/set)<br><br>Removes the shadow of the header button bars. With `true`, the view passes `flat: true` to the paging and options `WUIButtonbar` objects. |
+| buttonbarJoin            | `boolean`            | `false`                | (get/set)<br><br>Joins the header buttons. With `true`, the view passes `join: true` to the paging and options `WUIButtonbar` objects (filter, add and remove). With `false`, both receive `join: false`. |
+| listClass                | `string`             | `""`                   | (get/set)<br><br>Additional CSS classes of the `WUIList` element, separated by spaces (for example `"smalliconlist"`). They are added to the list element on init. |
 | listColumns              | `array`              | `[]`                   | (get/set)<br><br>`WUIList` columns (`columns` property). |
 | listRowFormat            | `function\|null`     | `null`                 | (get/set)<br><br>Function that converts each item into a `WUIList` row (`item => ({ id, data, ... })`). |
 | listButtons              | `array`              | `[]`                   | (get/set)<br><br>`WUIList` row buttons (`buttons` property). With `removable`, a remove button is added. |
@@ -98,11 +101,10 @@ The constructor creates the view's HTML structure inside the `selector` element 
 | clearButtonTextData      | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the clear button text. |
 | addable                  | `boolean`            | `false`                | (get/set)<br><br>Shows the add button. On screens below 768px wide, if the menu has its own options, the button moves into the menu. |
 | addButtonIconClass       | `string`             | `""`                   | (get/set)<br><br>CSS class of the add button icon. If empty, `wui-icon plus-line` is used. |
-| addButtonText            | `string`             | `""`                   | (get/set)<br><br>Add button text. |
-| addButtonTextData        | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the add button text. |
+| addButtonText            | `string`             | `""`                   | (get/set)<br><br>Text of the add button in the empty list message (the header add button only has an icon). |
+| addButtonTextData        | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the text of the add button in the empty list message. |
 | removable                | `boolean`            | `false`                | (get/set)<br><br>Shows the remove button (hidden below 768px wide) and adds a remove button to the list rows, colored with `--wui-list-button-bgcolor-danger`. |
 | removeButtonIconClass    | `string`             | `""`                   | (get/set)<br><br>CSS class of the remove button icon. If empty, `wui-icon trash-line` is used (`trash-fill` in the list rows). |
-| removeButtonOutlined     | `boolean`            | `true`                 | (get/set)<br><br>Shows the header remove button with outline style (`WUIButton` `outlined`). |
 | menuSelectPageText       | `string`             | `""`                   | (get/set)<br><br>Text of the "select page" menu option. |
 | menuSelectPageTextData   | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the "select page" option. |
 | menuSelectAllText        | `string`             | `""`                   | (get/set)<br><br>Text of the "select all" menu option. |
@@ -111,8 +113,8 @@ The constructor creates the view's HTML structure inside the `selector` element 
 | menuUnselectPageTextData | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the "unselect page" option. |
 | menuUnselectAllText      | `string`             | `""`                   | (get/set)<br><br>Text of the "unselect all" menu option. |
 | menuUnselectAllTextData  | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the "unselect all" option. |
-| message                  | `string`             | `""`                   | (get/set)<br><br>Unused in version `0.1`. Use `messageText`. |
-| messageText              | `string`             | `""`                   | (get/set)<br><br>Text shown when there are no items. |
+| message                  | `string`             | `""`                   | (get/set)<br><br>Unused in version `0.2`. Use `messageText`. |
+| messageText              | `string`             | `""`                   | (get/set)<br><br>Text shown when there are no items, above the add button (if `addable` is `true`). |
 | messageData              | `object`             | `{}`                   | (get/set)<br><br>`data-*` attributes of the no-items text (for example, `{ key: "messages.empty" }` for `WUILanguage`). |
 | onPrint                  | `function\|null`     | `null`                 | (get/set)<br><br>Function executed after a page is shown. Receives `(page, pages, total)`. |
 | onFilter                 | `function\|null`     | `null`                 | (get/set)<br><br>Function executed when the filter modal opens or closes. Receives `(opened)`. |
@@ -138,13 +140,22 @@ The constructor creates the view's HTML structure inside the `selector` element 
 | goPage                  | `void`          | `goPage(page)`<br><br>Arguments:<br>**• page:** `number`, page from `0`.<br><br>Shows the given page. |
 | firstPage               | `void`          | `firstPage()`<br><br>Shows the first page. |
 | lastPage                | `void`          | `lastPage()`<br><br>Shows the last page. |
-| prevPage                | `void`          | `prevPage()`<br><br>Shows the previous page. |
-| nextPage                | `void`          | `nextPage()`<br><br>Shows the next page. |
+| prevPage                | `void`          | `prevPage()`<br><br>Shows the previous page. In the header, the previous button shows it with a click and the first page with a double click. |
+| nextPage                | `void`          | `nextPage()`<br><br>Shows the next page. In the header, the next button shows it with a click and the last page with a double click. |
 | hasPrevPage             | `boolean`       | `hasPrevPage()`<br><br>Returns whether a previous page exists. |
 | hasNextPage             | `boolean`       | `hasNextPage()`<br><br>Returns whether a next page exists. |
 | closeModal              | `void`          | `closeModal()`<br><br>Closes the filter modal. |
 | resize                  | `void`          | `resize(side, width)`<br><br>Arguments:<br>**• side:** `string`, `left` or `right`; must match `modalSlidePosition`.<br>**• width:** `number`, width in pixels.<br><br>Changes the filter modal width in `slidepage` mode. |
 | reset                   | `void`          | `reset()`<br><br>Clears the search, the selection and the page, and reloads the data. |
+
+## v0.1 Compatibility
+
+The version `0.1` names are kept as aliases that delegate to the current names, including in the constructor. They are
+deprecated and may be removed in a future version.
+
+| `0.1` name    | Current name     |
+| ------------- | ---------------- |
+| formFieldMode | formFieldLayout  |
 
 ## CSS Variables
 
@@ -152,6 +163,7 @@ The constructor creates the view's HTML structure inside the `selector` element 
 | ------------------------------------------------ | ----------- |
 | `--wuiview-datalist-header-button-width`         | Width of the header buttons. |
 | `--wuiview-datalist-header-button-height`        | Height of the header buttons. With `WUIPluginBodyTheme` it takes the value of `--wui-form-input-height`, to match the search field height. |
+| `--wuiview-datalist-header-remove-textcolor`     | Icon color of the header remove button. By default, the `WUIButton` danger color (`--wui-button-danger-bgcolor-out`); when disabled, the `WUIButtonbar` color prevails. |
 | `--wuiview-datalist-mobile-header-button-width`  | Width of the header buttons on mobile (screen width below 768px). |
 | `--wuiview-datalist-mobile-header-button-height` | Height of the header buttons on mobile (screen width below 768px); also the height of the search field. |
 
@@ -159,21 +171,22 @@ The constructor creates the view's HTML structure inside the `selector` element 
 :root {
 	--wuiview-datalist-header-button-width: 40px;
 	--wuiview-datalist-header-button-height: 32px;
+	--wuiview-datalist-header-remove-textcolor: var(--wui-button-danger-bgcolor-out);
 	--wuiview-datalist-mobile-header-button-width: 34px;
 	--wuiview-datalist-mobile-header-button-height: 34px;
 }
 ```
 
-The rest of its appearance depends on the `WUIForm`, `WUIButton`, `WUIModal`, `WUIList` and `WUITable` variables. With `WUIPluginBodyTheme`, the plugin assigns these variables, so loading `wuiview-datalist-0.1.root.css` is not required. On mobile, the header search field takes the header button height (`--wuiview-datalist-mobile-header-button-height`), without affecting other form fields. The search field has the `stack` class, so it keeps its shape with any `formFieldMode` (it does not take the label column of row fields). With no items, the add button is no longer joined (`join` set to `false`) and is shown centered, outside the header group.
+The rest of its appearance depends on the `WUIForm`, `WUIButton`, `WUIButtonbar`, `WUIModal`, `WUIList` and `WUITable` variables. With `WUIPluginBodyTheme`, the plugin assigns these variables, so loading `wuiview-datalist-0.2.root.css` is not required. On mobile, the header search field takes the header button height (`--wuiview-datalist-mobile-header-button-height`), without affecting other form fields. The search field has the `stack` class, so it keeps its shape with any `formFieldLayout` (it does not take the label column of row fields). With no items, the add button is no longer joined (`join` set to `false`) and is shown centered, outside the header group.
 
 ## Implementation
 
 HTML header:
 
 ```html
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.1.root.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.1.css">
-<script type="text/javascript" src="./libraries/wui-js/views/datalist/wuiview-datalist-0.1.js"></script>
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.2.root.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/views/datalist/wuiview-datalist-0.2.css">
+<script type="text/javascript" src="./libraries/wui-js/views/datalist/wuiview-datalist-0.2.js"></script>
 ```
 
 HTML code:
