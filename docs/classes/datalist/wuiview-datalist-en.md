@@ -24,7 +24,7 @@ Data listing view with paging, search, modal filters, selection and add and remo
 | `WUIButton`       | `0.18`  | Add (empty list message), apply and clear buttons. Required. |
 | `WUIButtonbar`    | `0.1`   | Paging (previous and next) and options (filter, add and remove) button bars. Required. |
 | `WUISelectpicker` | `0.16`  | Header options menu and `wui-selectpicker` filters. Required. |
-| `WUIIcon`         | `0.16`  | Header icons. Required. |
+| `WUIIcon`         | `0.17`  | Header icons. Required. |
 | `WUIList`         | `0.14`  | List presentation (`type` `list` or `dual`). |
 | `WUITable`        | `0.15`  | Table presentation (`type` `table` or `dual`). |
 | `WUIModal`        | `0.15`  | Filter modal (`filterable`). |

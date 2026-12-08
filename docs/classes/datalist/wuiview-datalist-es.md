@@ -24,7 +24,7 @@ Vista de listado de datos con paginación, búsqueda, filtros en modal, selecci�
 | `WUIButton`       | `0.18`  | Botones agregar (mensaje de lista vacía), aplicar y limpiar. Requerida. |
 | `WUIButtonbar`    | `0.1`   | Botoneras de paginación (anterior y siguiente) y de opciones (filtrar, agregar y eliminar). Requerida. |
 | `WUISelectpicker` | `0.16`  | Menú de opciones de la cabecera y filtros de tipo `wui-selectpicker`. Requerida. |
-| `WUIIcon`         | `0.16`  | Íconos de la cabecera. Requerida. |
+| `WUIIcon`         | `0.17`  | Íconos de la cabecera. Requerida. |
 | `WUIList`         | `0.14`  | Presentación en lista (`type` `list` o `dual`). |
 | `WUITable`        | `0.15`  | Presentación en tabla (`type` `table` o `dual`). |
 | `WUIModal`        | `0.15`  | Modal de filtros (`filterable`). |
